@@ -37,6 +37,12 @@ const referrals = [
     code: 'hayoulj4q!JUL2-26-AR',
     link: 'https://revolut.com/referral/?referral-code=hayoulj4q!JUL2-26-AR&geo-redirect',
     description: 'Join 75M+ users.'
+  },
+  {
+    name: 'Vinted',
+    code: 'citeyestore',
+    link: 'https://www.vinted.com/invite/citeyestore',
+    description: 'No selling fees. List 3 items in 7 days for 4x$5 coupons. Make a sale in 30 days for 6x$5 coupons.'
   }
 ];
 
