@@ -43,13 +43,30 @@ const referrals = [
     code: 'citeyestore',
     link: 'https://www.vinted.com/invite/citeyestore',
     description: 'No selling fees. List 3 items in 7 days for 4x$5 coupons. Make a sale in 30 days for 6x$5 coupons.'
+  },
+  {
+    name: 'Bilt',
+    code: 'TJ7BNJ32',
+    link: 'https://www.bilt.com/card?invite=TJ7BNJ32',
+    description: 'The credit card built for renters. Earn points on rent.'
   }
 ];
 
-const today = new Date();
-const day = today.getUTCDate();
-const index = day % referrals.length;
-const referral = referrals[index];
+// Post every POST_EVERY_DAYS days, moving to the next referral each time,
+// so consecutive posts always use a different referral link.
+const POST_EVERY_DAYS = 3;
+
+const daysSinceEpoch = Math.floor(Date.now() / 86_400_000);
+const force = process.env.FORCE_POST === 'true';
+
+if (!force && daysSinceEpoch % POST_EVERY_DAYS !== 0) {
+  const wait = POST_EVERY_DAYS - (daysSinceEpoch % POST_EVERY_DAYS);
+  console.log(`Not a posting day. Next post in ${wait} day(s).`);
+  process.exit(0);
+}
+
+const slot = Math.floor(daysSinceEpoch / POST_EVERY_DAYS);
+const referral = referrals[slot % referrals.length];
 
 const text = `${referral.name} code: ${referral.code}\n${referral.link}`;
 
