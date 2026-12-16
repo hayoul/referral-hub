@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://referral.prl.ai/sitemap.xml
+Sitemap: https://refs.prl.ai/sitemap.xml
